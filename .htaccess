@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# 1. index.php ko URL se force remove karne ke liye (Redirect to /)
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.php\ HTTP/
+RewriteRule ^index\.php$ ./ [R=301,L]
+
+# 2. .php extension ko URL se chupane ke liye (Internal Rewrite)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# 3. Directory Browsing band karne ke liye (Security)
+Options -Indexes
